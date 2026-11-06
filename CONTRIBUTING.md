@@ -1,46 +1,25 @@
 # Contributing
 
-Thank you for your interest in contributing to Bot Orchestrator Hub.
+Thanks for helping. The contract of the project is [`docs/DESIGN.md`](docs/DESIGN.md); the
+implementation plan is split into phases in [`docs/handoff/`](docs/handoff/README.md). Pick a
+phase whose dependencies are done.
 
-## Getting Started
+## Setup
 
 ```bash
-# Clone and set up
-git clone <repo>
-cd cloud-bot-controller
-
-uv sync --dev
-
-cp .env.example .env
-# Edit .env with your credentials
-
-uv run uvicorn src.main:app --reload
+pnpm install
+pnpm typecheck && pnpm test && pnpm build
 ```
 
-## Development Workflow
+`clasp` is used only for deployment and is installed globally, not as a dependency.
 
-1. Fork the repository and create a feature branch from `master`
-2. Make your changes — keep commits atomic and focused
-3. Run tests and linting before opening a PR:
-   ```bash
-   uv run pytest
-   uv run ruff check .
-   uv run mypy .
-   ```
-4. Open a pull request with a clear description of what changed and why
+## Rules
 
-## Code Style
-
-- Python 3.12+, formatted with `ruff format`
-- Type annotations required for all public functions
-- Logs via `structlog`, not `print`
-- No secrets in code — all configuration via environment variables
-
-## Adding a New Satellite Command
-
-See [docs/EXTENDING.md](docs/EXTENDING.md) for the step-by-step guide.
-
-## Reporting Bugs
-
-Open a GitHub issue with reproduction steps and expected vs. actual behavior.
-For security vulnerabilities, see [SECURITY.md](SECURITY.md).
+- TypeScript strict; no runtime dependencies in the bundle.
+- Code, comments and docs in English. Comment only the non-obvious *why*.
+- Performance rules in DESIGN.md are mandatory (one `getProperties()`, single `fetchAll` per
+  update, no work at module load).
+- Add tests for every behaviour; Apps Script services are faked in `tests/gas-mocks.ts`.
+- Never commit secrets, real chat ids, script ids or deployment URLs.
+- Keep commits small and focused; open a pull request against `master`. CI runs typecheck,
+  tests and build.

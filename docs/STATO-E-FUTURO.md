@@ -83,3 +83,5 @@ Nome di lavoro: `gas-telegram-gateway`. Cosa serve, in ordine:
 Stima: riscrittura di circa il 40% delle ~1.700 righe attuali. Prima di partire: decidere se
 il bot interattivo delle spese serve davvero, perché senza un utente reale il progetto diventa
 solo manutenzione.
+
+> Seguito: il nuovo progetto (orchestratore in Google Apps Script) è definito in `docs/DESIGN.md`; le fasi di implementazione sono in `docs/handoff/`.

@@ -1,24 +1,18 @@
 # Security Policy
 
-## Supported Versions
+## Supported versions
 
-This project is actively maintained. Security fixes are applied to the latest version on `master`.
+Only the latest release is supported.
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
-**Do NOT open a public GitHub issue for security vulnerabilities.**
+Please do not open a public issue. Use GitHub's private vulnerability reporting
+(Security tab, "Report a vulnerability") with a description and reproduction steps. You will get
+an answer within a few days.
 
-Please report security issues by emailing the maintainer directly (see the GitHub profile).
-Include:
-- A description of the vulnerability
-- Steps to reproduce
-- Potential impact
+## Scope notes
 
-You will receive a response within 72 hours. Once confirmed, a fix will be released as soon as possible.
-
-## Security Design Notes
-
-- **Secrets**: All secrets (`TELEGRAM_TOKEN`, `ORCHESTRATOR_SECRET`, `SATELLITE_APPS_SCRIPT_URL`) are loaded exclusively from environment variables or GCP Secret Manager. They are never hardcoded.
-- **Satellite authentication**: Every request from the hub to a satellite script includes the `ORCHESTRATOR_SECRET` as a shared HMAC-like bearer. Satellites must validate it before processing.
-- **Webhook validation**: Incoming Telegram webhooks are validated against the bot token.
-- **No credentials in code**: The `.env` file is gitignored. See `.env.example` for required variables.
+- Secrets (bot tokens, webhook, client and target secrets) live only in Script Properties and must
+  never appear in logs, responses or commits.
+- Authentication failures return a generic `unauthorized`; report anything that leaks more.
+- Inbound Telegram updates are deny-by-default; report any path that bypasses the allow lists.
