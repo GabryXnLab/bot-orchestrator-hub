@@ -1,0 +1,23 @@
+{
+  "name": "bot-orchestrator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Telegram bot orchestrator that runs entirely on Google Apps Script, as a library and as a web app",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.1.2",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "push": "pnpm build && clasp push",
+    "deploy": "pnpm build && clasp push && clasp deploy"
+  },
+  "devDependencies": {
+    "@types/google-apps-script": "^2.0.15",
+    "@types/node": "^26.6.6",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
+  }
+}
