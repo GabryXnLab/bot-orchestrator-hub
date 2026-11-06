@@ -9,6 +9,12 @@
 - **Stack:** Python 3.12 / FastAPI / Uvicorn / Docker / Google Cloud Run / Google Gemini / Structlog
 - **Deploy:** Google Cloud Build (`cloudbuild.yaml`) → Cloud Run
 
+## Stato
+
+Versione Python/Cloud Run dismessa il 2026-11-05 (tag `python-cloudrun-final`, deploy
+disattivato; servizi Cloud Run ancora accesi per l'OCR dello spoke finché non migra). Analisi:
+`docs/STATO-E-FUTURO.md`.
+
 ## Comandi
 
 ```bash

@@ -14,6 +14,10 @@
 *Un orchestratore centralizzato e scalabile per la gestione di bot multi-piattaforma.*
 </div>
 
+> [!WARNING]
+> **Versione Python/Cloud Run dismessa (2026-11-05).** Il progetto rinasce in Google Apps Script.
+> Analisi, motivi e ipotesi di rilancio come gateway open source: [`docs/STATO-E-FUTURO.md`](docs/STATO-E-FUTURO.md).
+
 ---
 
 ## 📑 Table of Contents
