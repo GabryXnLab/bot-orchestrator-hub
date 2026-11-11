@@ -10,21 +10,11 @@ Stato: architettura pronta (scaffold con stub), implementazione per fasi in `doc
 ## Stack
 
 TypeScript strict (target ES2019), `@types/google-apps-script`, esbuild, vitest, pnpm. `clasp`
-è globale (non è una dipendenza). Nessuna dipendenza runtime nel bundle. Mai `npm`/`yarn`.
+è globale (non è una dipendenza). Nessuna dipendenza runtime nel bundle. Solo `pnpm` (il lockfile è di pnpm): `npm`/`yarn` ne scriverebbero un altro.
 
-## Struttura
+## Dove guardare
 
-- `src/core/` — config (load+validate), telegram (client Bot API), signing (HMAC, nonce, ts), format (escape, chunking, bottoni), properties (segreti), types
-- `src/library.ts` — API pubblica della libreria
-- `src/webapp/` — `api.ts` (API firmata), `webhook.ts` (normalizzazione, dedupe), `router.ts` (match, allow, target, reply; dispatch `handleGet`/`handlePost`)
-- `src/admin.ts` — funzioni di amministrazione
-- `src/entry.js` — stub top-level (`doGet`, `doPost`, libreria, admin) che chiamano il bundle `__BO`
-- `src/index.ts` — esporta ciò che `entry.js` usa
-- `scripts/build.mjs` — esbuild → `dist/Code.js` (IIFE) + `entry.js` + `appsscript.json`
-- `tests/` — vitest; `tests/gas-mocks.ts` simula i servizi Apps Script
-- `docs/DESIGN.md` — contratto; `docs/handoff/` — una fase per file, ordine in `docs/handoff/README.md`
-- `docs/STATO-E-FUTURO.md` — analisi storica della versione Python
-- `examples/` — client API e receiver (da creare nella fase 05)
+Contratto in `docs/DESIGN.md`; una fase per file in `docs/handoff/` (ordine in `docs/handoff/README.md`); `docs/STATO-E-FUTURO.md` è l'analisi storica della versione Python; `tests/gas-mocks.ts` simula i servizi Apps Script. Il resto si legge da `src/` e `scripts/build.mjs`.
 
 ## Comandi
 
@@ -48,7 +38,7 @@ pnpm deploy        # build + clasp push + clasp deploy
   `entry.js` va anche in `src/index.ts`.
 - Una libreria **condivide le script properties del progetto libreria** con ogni script che la
   include: la configurazione si imposta una volta sola, nel progetto orchestratore.
-- Prestazioni misurate (tabella in DESIGN.md) e regole **obbligatorie**: un solo
+- Prestazioni misurate (tabella in DESIGN.md) e regole da rispettare (ognuna nata da quelle misure): un solo
   `getProperties()` per esecuzione con config memoizzata; dedupe solo con `CacheService` (niente
   lock); una sola `fetchAll` per tutte le chiamate Bot API indipendenti di un update; `ackFirst`
   default `true`; nessun lavoro al caricamento del modulo oltre alle definizioni; budget ≤ 300 ms
@@ -62,14 +52,14 @@ pnpm deploy        # build + clasp push + clasp deploy
 
 - Codice, commenti e documentazione in **inglese**; commit in **italiano**, atomici, e riga
   finale `Co-Authored-By` del modello usato.
-- Commenti solo per il "perché" non ovvio. Nessuna feature, fallback o validazione fuori dai
-  confini del sistema che il DESIGN non preveda.
-- `.clasp.json` è ignorato (contiene lo script id); si usa `.clasp.json.example`.
+- Commenti solo per il "perché" non ovvio. Feature, fallback o validazioni che il DESIGN non prevede
+  restano fuori: il contratto è congelato.
+- `.clasp.json` è ignorato (contiene lo script id, che non va pubblicato); si usa `.clasp.json.example`.
 - `.github/workflows/jules_agent.yml` è gestito da un altro repo: non modificarlo.
 
 ## ⚠️ Repository Pubblica — Sicurezza
 
-Questo progetto ha una **repository GitHub pubblica**. Rispettare sempre queste regole:
+Questo progetto ha una **repository GitHub pubblica**. Ogni file e commit è visibile a chiunque, quindi:
 
 - **Non includere mai** chiavi API, token, password, credenziali o segreti nel codice o nei commit
 - Usare **Script Properties** per tutti i valori sensibili; mai nel repo
